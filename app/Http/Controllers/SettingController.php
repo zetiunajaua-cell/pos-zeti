@@ -58,7 +58,7 @@ class SettingController extends Controller
             'store_phone' => 'nullable|string|max:30',
             'store_email' => 'nullable|email|max:100',
             'store_website' => 'nullable|string|max:100',
-            'store_logo' => 'nullable|image|mimes:jpeg,png,jpg,webp,svg|max:10240',
+            'store_logo' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:10240',
             'remove_logo' => 'nullable|boolean',
             'receipt_header_msg' => 'nullable|string|max:255',
             'receipt_footer_msg' => 'nullable|string|max:500',
@@ -76,7 +76,7 @@ class SettingController extends Controller
         ], [
             'store_name.required' => 'Nama toko / bisnis wajib diisi.',
             'store_logo.image' => 'File logo toko harus berupa file gambar valid.',
-            'store_logo.mimes' => 'Format file logo yang didukung: JPG, JPEG, PNG, WEBP, atau SVG.',
+            'store_logo.mimes' => 'Format file logo yang didukung: JPG, JPEG, PNG, atau WEBP.',
             'store_logo.max' => 'Ukuran file logo toko maksimal 10 MB (10.240 KB). Silakan pilih gambar berukuran lebih kecil.',
             'tax_name.required' => 'Nama pajak wajib diisi.',
             'tax_rate.required' => 'Tarif pajak wajib diisi.',

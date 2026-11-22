@@ -1,10 +1,40 @@
+# ----------------------------------------------------------------------
+# POS ZETI - Root Security & Shielding Configuration
+# ----------------------------------------------------------------------
+
+# 1. Nonaktifkan directory browsing & index listings
+<IfModule mod_autoindex.c>
+    Options -Indexes
+</IfModule>
+
+# 2. Blokir akses ke file sensitif (.env, .git, .sqlite, logs, config, vendor, dll)
+<IfModule mod_authz_core.c>
+    <FilesMatch "^(\.env|\.git|\.editorconfig|\.gitattributes|composer\.(json|lock)|package\.(json|lock)|phpunit\.xml|artisan|.*\.(sqlite|db|sql|log|key|cert|pem|bak|old|tmp))$">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+<IfModule !mod_authz_core.c>
+    <FilesMatch "^(\.env|\.git|\.editorconfig|\.gitattributes|composer\.(json|lock)|package\.(json|lock)|phpunit\.xml|artisan|.*\.(sqlite|db|sql|log|key|cert|pem|bak|old|tmp))$">
+        Order allow,deny
+        Deny from all
+    </FilesMatch>
+</IfModule>
+
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
-    # Keamanan Ekstra: Blokir akses langsung ke file sensitif
-    RewriteRule ^(\.env|\.git|composer\.(json|lock)|package\.(json|lock)|phpunit\.xml|artisan) - [F,L,NC]
+    # Blokir akses URL langsung ke file / folder sensitif (defense in depth)
+    RewriteRule ^(\.env|\.git|\.editorconfig|\.gitattributes|composer\.(json|lock)|package\.(json|lock)|phpunit\.xml|artisan) - [F,L,NC]
+    RewriteRule ^(app|bootstrap|config|database|resources|routes|storage/logs|tests|vendor)(/.*)?$ - [F,L,NC]
+    RewriteRule \.(sqlite|db|sql|log|key|cert|pem|bak|old|tmp)$ - [F,L,NC]
 
-    # Teruskan semua request ke direktori public
+    # Teruskan semua request publik yang sah ke direktori /public
     RewriteCond %{REQUEST_URI} !^/public/
     RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+# 3. Sembunyikan versi server dan teknologi
+<IfModule mod_headers.c>
+    Header unset X-Powered-By
+    Header always unset X-Powered-By
 </IfModule>

@@ -238,7 +238,7 @@
                 <!-- Form Heading -->
                 <div class="mb-6">
                     <h1 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
-                        Login
+                        Selamat datang kembali
                     </h1>
                     <p class="text-xs sm:text-sm text-slate-500 font-medium mt-1">
                         Kamu dapat masuk sebagai Admin ataupun Kasir
@@ -328,7 +328,7 @@
                                    name="remember"
                                    class="w-4 h-4 rounded-md border-slate-300 text-blue-600 shadow-xs focus:ring-blue-500 focus:ring-offset-0 transition cursor-pointer">
                             <span class="ms-2 text-xs font-semibold text-slate-600 hover:text-slate-800">
-                                Ingat Saya
+                                Ingat Saya di perangkat ini!
                             </span>
                         </label>
                     </div>

@@ -207,5 +207,96 @@ test('kasir melihat menu transaksi kasir pada sidebar', function () {
     $response->assertSee('Transaksi Kasir');
 });
 
+test('security headers are attached to responses and X-Powered-By is removed', function () {
+    $response = $this->get('/');
+
+    $response->assertStatus(200);
+    $response->assertHeader('X-Frame-Options', 'SAMEORIGIN');
+    $response->assertHeader('X-Content-Type-Options', 'nosniff');
+    $response->assertHeader('X-XSS-Protection', '1; mode=block');
+    $response->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    expect($response->headers->has('X-Powered-By'))->toBeFalse();
+});
+
+test('kasir diblokir dengan 403 saat mencoba menutup atau mencetak shift kasir lain (IDOR protection)', function () {
+    $kasirA = User::factory()->kasir()->create();
+    $kasirB = User::factory()->kasir()->create();
+
+    $shiftA = \App\Models\CashierShift::create([
+        'user_id' => $kasirA->id,
+        'branch' => 'Cabang Pusat',
+        'starting_cash' => 200000,
+        'status' => 'open',
+        'opened_at' => now(),
+    ]);
+
+    // Kasir B mencoba menutup shift milik Kasir A -> Harus 403
+    $closeResponse = $this->actingAs($kasirB)->post(route('cashier-shifts.close', $shiftA), [
+        'actual_cash' => 200000,
+    ]);
+    $closeResponse->assertStatus(403);
+    expect($shiftA->fresh()->status)->toBe('open');
+
+    // Kasir B mencoba melihat / cetak struk shift milik Kasir A -> Harus 403
+    $printResponse = $this->actingAs($kasirB)->get(route('cashier-shifts.print', $shiftA));
+    $printResponse->assertStatus(403);
+});
+
+test('kasir diblokir dengan 403 saat mencoba void atau refund transaksi kasir lain (IDOR protection)', function () {
+    $kasirA = User::factory()->kasir()->create();
+    $kasirB = User::factory()->kasir()->create();
+
+    $txA = Transaction::create([
+        'invoice_number' => 'INV-IDOR-0001',
+        'user_id' => $kasirA->id,
+        'total_amount' => 50000,
+        'paid_amount' => 50000,
+        'change_amount' => 0,
+        'payment_method' => 'cash',
+        'status' => 'completed',
+    ]);
+
+    // Kasir B mencoba void transaksi Kasir A -> Harus 403
+    $voidResponse = $this->actingAs($kasirB)->post(route('transactions.void', $txA), [
+        'reason' => 'Mencoba void transaksi orang lain',
+    ]);
+    $voidResponse->assertStatus(403);
+    expect($txA->fresh()->status)->toBe('completed');
+
+    // Kasir B mencoba refund transaksi Kasir A -> Harus 403
+    $refundResponse = $this->actingAs($kasirB)->post(route('transactions.refund', $txA), [
+        'reason' => 'Mencoba refund transaksi orang lain',
+        'refund_amount' => 50000,
+    ]);
+    $refundResponse->assertStatus(403);
+    expect($txA->fresh()->status)->toBe('completed');
+});
+
+test('upload logo berformat svg ditolak demi mencegah stored XSS', function () {
+    $admin = User::factory()->create([
+        'role_id' => Role::firstOrCreate(['name' => 'Admin'])->id,
+    ]);
+
+    \Illuminate\Support\Facades\Storage::fake('public');
+
+    // File SVG berbahaya yang memuat payload XSS
+    $svgContent = '<?xml version="1.0"?><svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>';
+    $fakeSvg = \Illuminate\Http\UploadedFile::fake()->createWithContent('malicious.svg', $svgContent);
+
+    $response = $this->actingAs($admin)->put(route('settings.update'), [
+        'store_name' => 'Toko Aman',
+        'store_logo' => $fakeSvg,
+        'tax_name' => 'PPN',
+        'tax_type' => 'percentage',
+        'tax_rate' => 10,
+        'service_charge_name' => 'Layanan',
+        'service_charge_type' => 'percentage',
+        'service_charge_rate' => 5,
+    ]);
+
+    $response->assertSessionHasErrors('store_logo');
+});
+
+
 
 

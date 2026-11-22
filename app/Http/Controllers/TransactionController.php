@@ -564,6 +564,14 @@ class TransactionController extends Controller
      */
     public function void(Request $request, Transaction $transaction)
     {
+        $user = auth()->user();
+        $isAdmin = optional($user->role)->name === 'Admin';
+
+        // Otorisasi IDOR: Kasir hanya boleh membatalkan (void) transaksinya sendiri
+        if (!$isAdmin && (int)$transaction->user_id !== (int)$user->id) {
+            abort(403, 'Anda tidak berwenang membatalkan (void) transaksi milik kasir lain.');
+        }
+
         $request->validate([
             'reason' => ['required', 'string', 'max:500'],
         ], [
@@ -634,6 +642,14 @@ class TransactionController extends Controller
      */
     public function refund(Request $request, Transaction $transaction)
     {
+        $user = auth()->user();
+        $isAdmin = optional($user->role)->name === 'Admin';
+
+        // Otorisasi IDOR: Kasir hanya boleh memproses refund transaksinya sendiri
+        if (!$isAdmin && (int)$transaction->user_id !== (int)$user->id) {
+            abort(403, 'Anda tidak berwenang memproses pengembalian dana (refund) transaksi milik kasir lain.');
+        }
+
         $request->validate([
             'reason' => ['required', 'string', 'max:500'],
             'refund_amount' => ['nullable', 'numeric', 'min:0', 'max:' . $transaction->total_amount],

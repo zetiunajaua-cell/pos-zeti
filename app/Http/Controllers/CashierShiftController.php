@@ -58,6 +58,14 @@ class CashierShiftController extends Controller
      */
     public function close(Request $request, CashierShift $shift)
     {
+        $user = auth()->user();
+        $isAdmin = optional($user->role)->name === 'Admin';
+
+        // Otorisasi IDOR / BOLA: Hanya pemilik shift atau Admin yang berhak menutup shift
+        if (!$isAdmin && (int)$shift->user_id !== (int)$user->id) {
+            abort(403, 'Anda tidak berwenang menutup shift kasir lain.');
+        }
+
         if ($shift->status !== 'open') {
             return back()->with('error', 'Shift ini sudah ditutup sebelumnya.');
         }
@@ -114,6 +122,14 @@ class CashierShiftController extends Controller
      */
     public function printReport(CashierShift $shift)
     {
+        $user = auth()->user();
+        $isAdmin = optional($user->role)->name === 'Admin';
+
+        // Otorisasi IDOR / BOLA: Hanya pemilik shift atau Admin yang berhak melihat/mencetak struk shift
+        if (!$isAdmin && (int)$shift->user_id !== (int)$user->id) {
+            abort(403, 'Anda tidak berwenang melihat atau mencetak laporan shift kasir lain.');
+        }
+
         $shift->load('user');
 
         return view('cashier_shifts.print', compact('shift'));

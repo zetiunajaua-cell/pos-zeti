@@ -5,6 +5,9 @@
 
     RewriteEngine On
 
+    # Blokir akses ke file tersembunyi (hidden dot-files)
+    RewriteRule (^|/)\.(?!well-known) - [F,L]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
@@ -22,4 +25,21 @@
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteRule ^ index.php [L]
+</IfModule>
+
+# Keamanan Header HTTP (OWASP Recommended)
+<IfModule mod_headers.c>
+    # Cegah Clickjacking
+    Header always set X-Frame-Options "SAMEORIGIN"
+    # Cegah MIME Type Confusion / Sniffing
+    Header always set X-Content-Type-Options "nosniff"
+    # Aktifkan proteksi XSS pada browser lama
+    Header always set X-XSS-Protection "1; mode=block"
+    # Lindungi informasi pengarah (Referrer)
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    # Batasi akses fitur browser yang tidak diperlukan
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    # Sembunyikan versi PHP
+    Header unset X-Powered-By
+    Header always unset X-Powered-By
 </IfModule>

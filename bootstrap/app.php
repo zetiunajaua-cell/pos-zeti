@@ -17,6 +17,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'pos_theme',
         ]);
         $middleware->appendToGroup('web', \App\Http\Middleware\EnsureUserIsActive::class);
+        $middleware->appendToGroup('web', \App\Http\Middleware\SecurityHeaders::class);
         $middleware->alias([
             'role' => EnsureUserHasRole::class,
         ]);
