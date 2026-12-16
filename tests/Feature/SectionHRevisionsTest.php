@@ -117,6 +117,7 @@ class SectionHRevisionsTest extends TestCase
         $response->assertStatus(200);
         $response->assertSee('Modul Laporan');
         $response->assertSee('Laporan Penjualan');
-        $response->assertSee('Laba & Rugi (P&L)', false);
+        $response->assertDontSee('Laba & Rugi (P&L)', false);
+        $response->assertDontSee('Pengeluaran Toko');
     }
 }

@@ -2,9 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Models\Expense;
 use App\Models\Setting;
-use App\Models\User;
 use Illuminate\Database\Seeder;
 
 class SettingAndExpenseSeeder extends Seeder
@@ -35,30 +33,6 @@ class SettingAndExpenseSeeder extends Seeder
 
         foreach ($defaultSettings as $key => $value) {
             Setting::updateOrCreate(['key' => $key], ['value' => $value]);
-        }
-
-        // Contoh sample pengeluaran jika ada user admin
-        $admin = User::first();
-        if ($admin && Expense::count() === 0) {
-            Expense::create([
-                'expense_number' => 'EXP-' . date('Ymd') . '-0001',
-                'user_id' => $admin->id,
-                'category' => 'Pembelian Stok',
-                'title' => 'Kulakan Biji Kopi dan Susu Segar',
-                'amount' => 350000,
-                'expense_date' => today(),
-                'note' => 'Pembelian bahan baku mingguan dari supplier utama.',
-            ]);
-
-            Expense::create([
-                'expense_number' => 'EXP-' . date('Ymd') . '-0002',
-                'user_id' => $admin->id,
-                'category' => 'Utilitas',
-                'title' => 'Tagihan Listrik & Internet Toko',
-                'amount' => 450000,
-                'expense_date' => today(),
-                'note' => 'Pembayaran listrik PLN dan WiFi Indihome bulan berjalan.',
-            ]);
         }
     }
 }

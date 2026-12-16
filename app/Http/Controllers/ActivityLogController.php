@@ -65,9 +65,6 @@ class ActivityLogController extends Controller
             'CREATE_PRODUCT' => 'Tambah Produk',
             'UPDATE_PRODUCT' => 'Ubah Produk',
             'DELETE_PRODUCT' => 'Hapus Produk',
-            'CREATE_EXPENSE' => 'Catat Pengeluaran',
-            'UPDATE_EXPENSE' => 'Ubah Pengeluaran',
-            'DELETE_EXPENSE' => 'Hapus Pengeluaran',
             'CREATE_CASHIER' => 'Tambah Akun Kasir',
             'UPDATE_CASHIER' => 'Ubah Akun Kasir',
             'DELETE_CASHIER' => 'Hapus Akun Kasir',
@@ -85,10 +82,10 @@ class ActivityLogController extends Controller
         $badgeClass = match ($log->action) {
             'CHECKOUT' => 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/40',
             'ACCESS_TERMINAL' => 'bg-teal-100 text-teal-800 dark:bg-teal-900/50 dark:text-teal-300 border border-teal-200 dark:border-teal-800/40',
-            'VOID_TRANSACTION', 'DELETE_PRODUCT', 'DELETE_EXPENSE', 'DELETE_CASHIER' => 'bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-300 border border-rose-200 dark:border-rose-800/40',
+            'VOID_TRANSACTION', 'DELETE_PRODUCT', 'DELETE_CASHIER' => 'bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-300 border border-rose-200 dark:border-rose-800/40',
             'REFUND_TRANSACTION' => 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300 border border-amber-200 dark:border-amber-800/40',
-            'CREATE_PRODUCT', 'CREATE_EXPENSE', 'CREATE_CASHIER' => 'bg-blue-100 text-blue-800 dark:bg-blue-900/50 dark:text-blue-300 border border-blue-200 dark:border-blue-800/40',
-            'UPDATE_PRODUCT', 'UPDATE_EXPENSE', 'UPDATE_SETTING', 'UPDATE_CASHIER' => 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/40',
+            'CREATE_PRODUCT', 'CREATE_CASHIER' => 'bg-blue-100 text-blue-800 dark:bg-blue-900/50 dark:text-blue-300 border border-blue-200 dark:border-blue-800/40',
+            'UPDATE_PRODUCT', 'UPDATE_SETTING', 'UPDATE_CASHIER' => 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/40',
             'LOGIN', 'LOGOUT' => 'bg-purple-100 text-purple-800 dark:bg-purple-900/50 dark:text-purple-300 border border-purple-200 dark:border-purple-800/40',
             default => 'bg-slate-100 text-slate-800 dark:bg-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-600',
         };

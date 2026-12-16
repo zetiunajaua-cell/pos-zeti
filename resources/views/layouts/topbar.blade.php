@@ -18,7 +18,6 @@
                 @if(optional(auth()->user()->role)->name === 'Admin')
                     { title: 'Master Produk', url: '{{ route('products.index') }}', group: 'Katalog' },
                     { title: 'Kategori Produk', url: '{{ route('categories.index') }}', group: 'Katalog' },
-                    { title: 'Pengeluaran Toko (Expenses)', url: '{{ route('expenses.index') }}', group: 'Keuangan' },
                     { title: 'Kupon Promo & Diskon', url: '{{ route('promotions.index') }}', group: 'CRM' },
                     { title: 'Data Pelanggan & Member', url: '{{ route('customers.index') }}', group: 'CRM' },
                     { title: 'Metode Pembayaran', url: '{{ route('payment-methods.index') }}', group: 'Konfigurasi' },
@@ -26,7 +25,6 @@
                     { title: 'Riwayat Aktivitas Log', url: '{{ route('activity-logs.index') }}', group: 'Sistem' },
                 @endif
                 { title: 'Laporan Penjualan', url: '{{ route('reports.index') }}', group: 'Laporan' },
-                { title: 'Laporan Laba & Rugi (P&L)', url: '{{ route('reports.profit_loss') }}', group: 'Laporan' },
                 { title: 'Profil Saya', url: '{{ route('profile.edit') }}', group: 'Akun' }
             ],
             get searchResults() {

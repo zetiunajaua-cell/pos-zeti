@@ -5,7 +5,6 @@ use App\Http\Controllers\CashierShiftController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\ExpenseController;
 use App\Http\Controllers\PaymentMethodController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
@@ -49,10 +48,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/reports', [ReportController::class, 'index'])
         ->name('reports.index');
 
-    // Task 28: Laporan Laba dan Rugi (Admin & Kasir)
-    Route::get('/reports/profit-loss', [ReportController::class, 'profitLoss'])
-        ->name('reports.profit_loss');
-
     Route::get('/profile', [ProfileController::class, 'edit'])
         ->name('profile.edit');
 
@@ -90,9 +85,6 @@ Route::middleware(['auth', 'role:Admin'])->group(function () {
 
     // Task 26: Fitur Membership Pelanggan
     Route::resource('customers', CustomerController::class);
-
-    // Task 27: Pengeluaran Operasional (Expenses)
-    Route::resource('expenses', ExpenseController::class);
 
     // Task 29 & 31: Pengaturan Toko, Pajak & Biaya Tambahan
     Route::get('settings', [SettingController::class, 'index'])->name('settings.index');

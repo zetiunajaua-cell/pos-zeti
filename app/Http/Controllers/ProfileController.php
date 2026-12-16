@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\ProfileUpdateRequest;
 use App\Models\ActivityLog;
-use App\Models\Expense;
 use App\Models\Product;
 use App\Models\Transaction;
 use App\Models\User;
@@ -45,7 +44,6 @@ class ProfileController extends Controller
         } else {
             // Admin atau peran lainnya
             $stats = [
-                'total_expenses' => Expense::where('user_id', $user->id)->count(),
                 'total_activities' => ActivityLog::where('user_id', $user->id)->count(),
                 'total_products' => Product::count(),
                 'total_users' => User::count(),

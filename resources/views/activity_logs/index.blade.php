@@ -9,7 +9,7 @@
                     Riwayat Aktivitas Pengguna (Audit Log - Task 32)
                 </h2>
                 <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                    Log pencatatan aktivitas real-time admin dan kasir: buka terminal kasir, transaksi penjualan, void, refund, pengeluaran, login & logout.
+                    Log pencatatan aktivitas real-time admin dan kasir: buka terminal kasir, transaksi penjualan, void, refund, login & logout.
                 </p>
             </div>
 

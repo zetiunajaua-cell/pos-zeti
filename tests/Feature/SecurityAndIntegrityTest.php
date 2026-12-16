@@ -93,7 +93,6 @@ test('kasir diblokir dengan 403 saat mengakses route khusus admin', function () 
         '/payment-methods',
         '/promotions',
         '/customers',
-        '/expenses',
         '/settings',
         '/activity-logs',
     ];
@@ -295,6 +294,15 @@ test('upload logo berformat svg ditolak demi mencegah stored XSS', function () {
     ]);
 
     $response->assertSessionHasErrors('store_logo');
+});
+
+test('rute pengeluaran dan laporan laba rugi sudah dihapus (404)', function () {
+    $admin = User::factory()->create([
+        'role_id' => Role::firstOrCreate(['name' => 'Admin'])->id,
+    ]);
+
+    $this->actingAs($admin)->get('/expenses')->assertStatus(404);
+    $this->actingAs($admin)->get('/reports/profit-loss')->assertStatus(404);
 });
 
 

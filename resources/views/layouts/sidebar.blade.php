@@ -171,21 +171,6 @@
                     </span>
                     <div x-show="sidebarCollapsed" @if(!($isSidebarCollapsed ?? false)) style="display: none;" @endif class="h-px bg-slate-100 dark:bg-slate-800 my-1 mx-2"></div>
 
-                    <a href="{{ route('expenses.index') }}"
-                       class="flex items-center gap-3 rounded-xl text-xs font-bold transition-colors relative group {{ ($isSidebarCollapsed ?? false) ? 'justify-center px-0 py-3' : 'justify-start px-3 py-2.5' }} {{ request()->routeIs('expenses.*') ? 'bg-blue-600 text-white shadow-md shadow-blue-500/25' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800' }}"
-                       :class="sidebarCollapsed ? 'justify-center px-0 py-3' : 'justify-start px-3 py-2.5'"
-                       :title="sidebarCollapsed ? 'Pengeluaran Toko' : ''">
-                        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
-                        <span x-show="!sidebarCollapsed" class="sidebar-text-label truncate whitespace-nowrap" @if($isSidebarCollapsed ?? false) style="display: none;" @endif>Pengeluaran Toko</span>
-
-                        <!-- Floating Tooltip on Hover when Collapsed -->
-                        <div x-show="sidebarCollapsed"
-                             @if(!($isSidebarCollapsed ?? false)) style="display: none;" @endif
-                             class="hidden lg:group-hover:flex absolute left-full top-1/2 -translate-y-1/2 ml-3 px-2.5 py-1.5 bg-slate-900 text-white text-[11px] font-bold rounded-lg shadow-xl z-50 whitespace-nowrap pointer-events-none items-center border border-slate-700">
-                            Pengeluaran Toko
-                        </div>
-                    </a>
-
                     <a href="{{ route('promotions.index') }}"
                        class="flex items-center gap-3 rounded-xl text-xs font-bold transition-colors relative group {{ ($isSidebarCollapsed ?? false) ? 'justify-center px-0 py-3' : 'justify-start px-3 py-2.5' }} {{ request()->routeIs('promotions.*') ? 'bg-blue-600 text-white shadow-md shadow-blue-500/25' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800' }}"
                        :class="sidebarCollapsed ? 'justify-center px-0 py-3' : 'justify-start px-3 py-2.5'"
@@ -252,21 +237,6 @@
                          @if(!($isSidebarCollapsed ?? false)) style="display: none;" @endif
                          class="hidden lg:group-hover:flex absolute left-full top-1/2 -translate-y-1/2 ml-3 px-2.5 py-1.5 bg-slate-900 text-white text-[11px] font-bold rounded-lg shadow-xl z-50 whitespace-nowrap pointer-events-none items-center border border-slate-700">
                         Laporan Penjualan
-                    </div>
-                </a>
-
-                <a href="{{ route('reports.profit_loss') }}"
-                   class="flex items-center gap-3 rounded-xl text-xs font-bold transition-colors relative group {{ ($isSidebarCollapsed ?? false) ? 'justify-center px-0 py-3' : 'justify-start px-3 py-2.5' }} {{ request()->routeIs('reports.profit_loss') ? 'bg-blue-600 text-white shadow-md shadow-blue-500/25' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800' }}"
-                   :class="sidebarCollapsed ? 'justify-center px-0 py-3' : 'justify-start px-3 py-2.5'"
-                   :title="sidebarCollapsed ? 'Laba & Rugi (P&L)' : ''">
-                    <svg class="w-5 h-5 shrink-0 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                    <span x-show="!sidebarCollapsed" class="sidebar-text-label truncate whitespace-nowrap" @if($isSidebarCollapsed ?? false) style="display: none;" @endif>Laba & Rugi (P&L)</span>
-
-                    <!-- Floating Tooltip on Hover when Collapsed -->
-                    <div x-show="sidebarCollapsed"
-                         @if(!($isSidebarCollapsed ?? false)) style="display: none;" @endif
-                         class="hidden lg:group-hover:flex absolute left-full top-1/2 -translate-y-1/2 ml-3 px-2.5 py-1.5 bg-slate-900 text-white text-[11px] font-bold rounded-lg shadow-xl z-50 whitespace-nowrap pointer-events-none items-center border border-slate-700">
-                        Laba & Rugi (P&L)
                     </div>
                 </a>
             </div>
